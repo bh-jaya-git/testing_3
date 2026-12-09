@@ -1,0 +1,520 @@
+{
+  "created_at": "2026-12-09T11:13:48.629465Z",
+  "updated_at": "2026-12-09T11:14:13.300802Z",
+  "created_by": "jaya@bighammer.ai",
+  "updated_by": "jaya@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 1,
+  "pipeline_id": 1025,
+  "pipeline_name": "ff-testb005602_6",
+  "pipeline_key": "ff_testb005602_6",
+  "bh_project_id": 3,
+  "notes": null,
+  "tags": null,
+  "status": "active",
+  "pipeline_version_id": null,
+  "bh_project_name": "jaya_project_2",
+  "bh_github_username": "bh-jaya-git",
+  "pipeline_json": {
+    "name": "ff-testb005602_6",
+    "version": "1.0.0",
+    "engine_type": "pyspark",
+    "parameters": [
+      {
+        "key": "data",
+        "value": "ask_ai/bulk_test/data(1).csv"
+      },
+      {
+        "key": "data_1",
+        "value": "ask_ai/bulk_test/data.csv"
+      },
+      {
+        "key": "data_2",
+        "value": "ask_ai/bulk_test/data0.csv"
+      }
+    ],
+    "connections": {
+      "read_azure_blob_file_connection_obj722": {
+        "name": "read_azure_blob_file_connection_obj722",
+        "connection_type": "azure_blob",
+        "container_name": "my-test-bucket",
+        "file_path_prefix": "",
+        "secret_name": "bh-dev-westus3-kv-key-scope/bh-azureblob-azuretest",
+        "connection_config_id": 23
+      },
+      "databrick_26_06_obj722": {
+        "name": "databrick_26_06_obj722",
+        "connection_type": "DatabricksDeltaLake",
+        "catalog": "main",
+        "schema": "staging",
+        "secret_name": "bh-dev-westus3-kv-key-scope/bh-azureunity-databrick2606",
+        "connection_config_id": 19
+      },
+      "read_azure_blob_file_connection_obj723": {
+        "name": "read_azure_blob_file_connection_obj723",
+        "connection_type": "azure_blob",
+        "container_name": "my-test-bucket",
+        "file_path_prefix": "",
+        "secret_name": "bh-dev-westus3-kv-key-scope/bh-azureblob-azuretest",
+        "connection_config_id": 23
+      },
+      "databrick_26_06_obj723": {
+        "name": "databrick_26_06_obj723",
+        "connection_type": "DatabricksDeltaLake",
+        "catalog": "main",
+        "schema": "staging",
+        "secret_name": "bh-dev-westus3-kv-key-scope/bh-azureunity-databrick2606",
+        "connection_config_id": 19
+      },
+      "read_azure_blob_file_connection_obj724": {
+        "name": "read_azure_blob_file_connection_obj724",
+        "connection_type": "azure_blob",
+        "container_name": "my-test-bucket",
+        "file_path_prefix": "",
+        "secret_name": "bh-dev-westus3-kv-key-scope/bh-azureblob-azuretest",
+        "connection_config_id": 23
+      },
+      "databrick_26_06_obj724": {
+        "name": "databrick_26_06_obj724",
+        "connection_type": "DatabricksDeltaLake",
+        "catalog": "main",
+        "schema": "staging",
+        "secret_name": "bh-dev-westus3-kv-key-scope/bh-azureunity-databrick2606",
+        "connection_config_id": 19
+      }
+    },
+    "sources": {
+      "read_file_source_obj722": {
+        "name": "read_file_source_obj722",
+        "source_type": "File",
+        "file_name": "${data}",
+        "connection": {
+          "$ref": "#/connections/read_azure_blob_file_connection_obj722"
+        },
+        "data_src_id": 661
+      },
+      "read_file_source_obj723": {
+        "name": "read_file_source_obj723",
+        "source_type": "File",
+        "file_name": "${data_1}",
+        "connection": {
+          "$ref": "#/connections/read_azure_blob_file_connection_obj723"
+        },
+        "data_src_id": 663
+      },
+      "read_file_source_obj724": {
+        "name": "read_file_source_obj724",
+        "source_type": "File",
+        "file_name": "${data_2}",
+        "connection": {
+          "$ref": "#/connections/read_azure_blob_file_connection_obj724"
+        },
+        "data_src_id": 665
+      }
+    },
+    "targets": {
+      "write_to_bronze_target_obj722": {
+        "name": "write_to_bronze_target_obj722",
+        "target_type": "Relational",
+        "table_name": "data",
+        "connection": {
+          "$ref": "#/connections/databrick_26_06_obj722"
+        },
+        "load_mode": "append",
+        "schema": "staging",
+        "data_src_id": 662
+      },
+      "write_to_silver_raw_target_obj722": {
+        "name": "write_to_silver_raw_target_obj722",
+        "target_type": "Relational",
+        "table_name": "data",
+        "connection": {
+          "$ref": "#/connections/databrick_26_06_obj722"
+        },
+        "load_mode": "merge",
+        "schema": "staging",
+        "merge_keys": [
+          "source_system",
+          "source_system_id",
+          "source_system_id_type"
+        ],
+        "data_src_id": 662
+      },
+      "write_to_bronze_target_obj723": {
+        "name": "write_to_bronze_target_obj723",
+        "target_type": "Relational",
+        "table_name": "data_1",
+        "connection": {
+          "$ref": "#/connections/databrick_26_06_obj723"
+        },
+        "load_mode": "append",
+        "schema": "staging",
+        "data_src_id": 664
+      },
+      "write_to_silver_raw_target_obj723": {
+        "name": "write_to_silver_raw_target_obj723",
+        "target_type": "Relational",
+        "table_name": "data_1",
+        "connection": {
+          "$ref": "#/connections/databrick_26_06_obj723"
+        },
+        "load_mode": "merge",
+        "schema": "staging",
+        "merge_keys": [
+          "source_system",
+          "source_system_id",
+          "source_system_id_type"
+        ],
+        "data_src_id": 664
+      },
+      "write_to_bronze_target_obj724": {
+        "name": "write_to_bronze_target_obj724",
+        "target_type": "Relational",
+        "table_name": "data_2",
+        "connection": {
+          "$ref": "#/connections/databrick_26_06_obj724"
+        },
+        "load_mode": "append",
+        "schema": "staging",
+        "data_src_id": 666
+      },
+      "write_to_silver_raw_target_obj724": {
+        "name": "write_to_silver_raw_target_obj724",
+        "target_type": "Relational",
+        "table_name": "data_2",
+        "connection": {
+          "$ref": "#/connections/databrick_26_06_obj724"
+        },
+        "load_mode": "merge",
+        "schema": "staging",
+        "merge_keys": [
+          "source_system",
+          "source_system_id",
+          "source_system_id_type"
+        ],
+        "data_src_id": 666
+      }
+    },
+    "transformations": [
+      {
+        "name": "read_file_obj722",
+        "transformation": "Reader",
+        "source": {
+          "$ref": "#/sources/read_file_source_obj722"
+        },
+        "file_type": "CSV",
+        "read_options": {
+          "fetch_size": 10000,
+          "sep": ",",
+          "encoding": "UTF-8",
+          "header": false,
+          "inferSchema": false,
+          "multiLine": false,
+          "skiprows": 2,
+          "columnNamesOverride": [
+            "Actual_Units",
+            "Actual_Revenue",
+            "Budget_Units",
+            "Budget_Revenue"
+          ],
+          "quote": "\"",
+          "escape": "\\",
+          "comment": "",
+          "preferDate": true,
+          "enforceSchema": true,
+          "ignoreLeadingWhiteSpace": false,
+          "ignoreTrailingWhiteSpace": false,
+          "nullValue": "",
+          "nanValue": "NaN",
+          "positiveInf": "Inf",
+          "negativeInf": "-Inf",
+          "dateFormat": "yyyy-MM-dd",
+          "timestampFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS][XXX]",
+          "timestampNTZFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS]",
+          "maxColumns": 20480,
+          "maxCharsPerColumn": -1,
+          "columnNameOfCorruptRecord": "corrupt_record",
+          "samplingRatio": 1.0,
+          "emptyValue": "",
+          "locale": "en-US",
+          "lineSep": "\n",
+          "unescapedQuoteHandling": "STOP_AT_DELIMITER"
+        },
+        "dependent_on": [],
+        "version": "2.0.0"
+      },
+      {
+        "name": "add_ingest_metadata_obj722",
+        "transformation": "Expression",
+        "dependent_on": [
+          "read_file_obj722"
+        ],
+        "derived_fields": [
+          {
+            "name": "ingest_timestamp",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "ingest_date",
+            "expression": "current_date()"
+          }
+        ]
+      },
+      {
+        "name": "write_to_bronze_obj722",
+        "transformation": "Writer",
+        "dependent_on": [
+          "add_ingest_metadata_obj722"
+        ],
+        "target": {
+          "$ref": "#/targets/write_to_bronze_target_obj722"
+        },
+        "write_options": {
+          "truncate": false,
+          "cascadeTruncate": false,
+          "refreshKrb5Config": false,
+          "encrypt": "false",
+          "trustServerCertificate": "false"
+        }
+      },
+      {
+        "name": "mapper_3_obj722",
+        "transformation": "Mapper",
+        "dependent_on": [
+          "add_ingest_metadata_obj722"
+        ]
+      },
+      {
+        "name": "dataquality_4_obj722",
+        "transformation": "DataQuality",
+        "dependent_on": [
+          "mapper_3_obj722"
+        ]
+      },
+      {
+        "name": "write_to_silver_raw_obj722",
+        "transformation": "Writer",
+        "dependent_on": [
+          "dataquality_4_obj722"
+        ],
+        "target": {
+          "$ref": "#/targets/write_to_silver_raw_target_obj722"
+        }
+      },
+      {
+        "name": "read_file_obj723",
+        "transformation": "Reader",
+        "source": {
+          "$ref": "#/sources/read_file_source_obj723"
+        },
+        "file_type": "CSV",
+        "read_options": {
+          "fetch_size": 10000,
+          "sep": ",",
+          "encoding": "UTF-8",
+          "header": false,
+          "inferSchema": false,
+          "multiLine": false,
+          "skiprows": 3,
+          "columnNamesOverride": [
+            "Actual_Units",
+            "Actual_Revenue",
+            "Budget_Units",
+            "Budget_Revenue"
+          ],
+          "quote": "\"",
+          "escape": "\\",
+          "comment": "",
+          "preferDate": true,
+          "enforceSchema": true,
+          "ignoreLeadingWhiteSpace": false,
+          "ignoreTrailingWhiteSpace": false,
+          "nullValue": "",
+          "nanValue": "NaN",
+          "positiveInf": "Inf",
+          "negativeInf": "-Inf",
+          "dateFormat": "yyyy-MM-dd",
+          "timestampFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS][XXX]",
+          "timestampNTZFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS]",
+          "maxColumns": 20480,
+          "maxCharsPerColumn": -1,
+          "columnNameOfCorruptRecord": "corrupt_record",
+          "samplingRatio": 1.0,
+          "emptyValue": "",
+          "locale": "en-US",
+          "lineSep": "\n",
+          "unescapedQuoteHandling": "STOP_AT_DELIMITER"
+        },
+        "dependent_on": [],
+        "version": "2.0.0"
+      },
+      {
+        "name": "add_ingest_metadata_obj723",
+        "transformation": "Expression",
+        "dependent_on": [
+          "read_file_obj723"
+        ],
+        "derived_fields": [
+          {
+            "name": "ingest_timestamp",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "ingest_date",
+            "expression": "current_date()"
+          }
+        ]
+      },
+      {
+        "name": "write_to_bronze_obj723",
+        "transformation": "Writer",
+        "dependent_on": [
+          "add_ingest_metadata_obj723"
+        ],
+        "target": {
+          "$ref": "#/targets/write_to_bronze_target_obj723"
+        },
+        "write_options": {
+          "truncate": false,
+          "cascadeTruncate": false,
+          "refreshKrb5Config": false,
+          "encrypt": "false",
+          "trustServerCertificate": "false"
+        }
+      },
+      {
+        "name": "mapper_3_obj723",
+        "transformation": "Mapper",
+        "dependent_on": [
+          "add_ingest_metadata_obj723"
+        ]
+      },
+      {
+        "name": "dataquality_4_obj723",
+        "transformation": "DataQuality",
+        "dependent_on": [
+          "mapper_3_obj723"
+        ]
+      },
+      {
+        "name": "write_to_silver_raw_obj723",
+        "transformation": "Writer",
+        "dependent_on": [
+          "dataquality_4_obj723"
+        ],
+        "target": {
+          "$ref": "#/targets/write_to_silver_raw_target_obj723"
+        }
+      },
+      {
+        "name": "read_file_obj724",
+        "transformation": "Reader",
+        "source": {
+          "$ref": "#/sources/read_file_source_obj724"
+        },
+        "file_type": "CSV",
+        "read_options": {
+          "fetch_size": 10000,
+          "sep": ",",
+          "encoding": "UTF-8",
+          "header": true,
+          "inferSchema": false,
+          "multiLine": false,
+          "quote": "\"",
+          "escape": "\\",
+          "comment": "",
+          "preferDate": true,
+          "enforceSchema": true,
+          "ignoreLeadingWhiteSpace": false,
+          "ignoreTrailingWhiteSpace": false,
+          "nullValue": "",
+          "nanValue": "NaN",
+          "positiveInf": "Inf",
+          "negativeInf": "-Inf",
+          "dateFormat": "yyyy-MM-dd",
+          "timestampFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS][XXX]",
+          "timestampNTZFormat": "yyyy-MM-dd'T'HH:mm:ss[.SSS]",
+          "maxColumns": 20480,
+          "maxCharsPerColumn": -1,
+          "columnNameOfCorruptRecord": "corrupt_record",
+          "samplingRatio": 1.0,
+          "emptyValue": "",
+          "locale": "en-US",
+          "lineSep": "\n",
+          "unescapedQuoteHandling": "STOP_AT_DELIMITER"
+        },
+        "dependent_on": [],
+        "version": "2.0.0"
+      },
+      {
+        "name": "add_ingest_metadata_obj724",
+        "transformation": "Expression",
+        "dependent_on": [
+          "read_file_obj724"
+        ],
+        "derived_fields": [
+          {
+            "name": "ingest_timestamp",
+            "expression": "current_timestamp()"
+          },
+          {
+            "name": "ingest_date",
+            "expression": "current_date()"
+          }
+        ]
+      },
+      {
+        "name": "write_to_bronze_obj724",
+        "transformation": "Writer",
+        "dependent_on": [
+          "add_ingest_metadata_obj724"
+        ],
+        "target": {
+          "$ref": "#/targets/write_to_bronze_target_obj724"
+        },
+        "write_options": {
+          "truncate": false,
+          "cascadeTruncate": false,
+          "refreshKrb5Config": false,
+          "encrypt": "false",
+          "trustServerCertificate": "false"
+        }
+      },
+      {
+        "name": "mapper_3_obj724",
+        "transformation": "Mapper",
+        "dependent_on": [
+          "add_ingest_metadata_obj724"
+        ]
+      },
+      {
+        "name": "dataquality_4_obj724",
+        "transformation": "DataQuality",
+        "dependent_on": [
+          "mapper_3_obj724"
+        ]
+      },
+      {
+        "name": "write_to_silver_raw_obj724",
+        "transformation": "Writer",
+        "dependent_on": [
+          "dataquality_4_obj724"
+        ],
+        "target": {
+          "$ref": "#/targets/write_to_silver_raw_target_obj724"
+        }
+      }
+    ],
+    "description": "File to DB (Medallion) for data_obj722"
+  },
+  "draft_pipeline_json": null,
+  "pipeline_type": "design",
+  "engine_type": "pyspark",
+  "total_test_scenario": null,
+  "passed_test": null,
+  "failed_test": null,
+  "sme_recommendations_count": null,
+  "process_status": null,
+  "pipeline_parameters": []
+}
