@@ -1,0 +1,284 @@
+{
+  "created_at": "2026-12-09T08:45:40.767778Z",
+  "updated_at": "2026-12-09T08:45:41.946236Z",
+  "created_by": "jaya@bighammer.ai",
+  "updated_by": "jaya@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 1,
+  "flow_id": 60,
+  "flow_name": "ff-testb005602_274",
+  "flow_key": "ff_testb005602_274",
+  "recipient_email": {},
+  "notes": null,
+  "tags": null,
+  "status": "active",
+  "bh_project_name": "jaya_project_2",
+  "bh_project_id": 3,
+  "alert_settings": {
+    "on_job_start": false,
+    "on_job_failure": false,
+    "on_job_success": false,
+    "long_running": false
+  },
+  "_graph": {
+    "root": {
+      "model": "Flow",
+      "pk": 60
+    },
+    "nodes": [
+      {
+        "model": "Flow",
+        "pk": 60,
+        "data": {
+          "flow_id": 60,
+          "flow_name": "ff-testb005602_274",
+          "flow_key": "ff_testb005602_274",
+          "bh_project_id": 3,
+          "recipient_email": {},
+          "notes": null,
+          "tags": null,
+          "status": "active",
+          "alert_settings": {
+            "on_job_start": false,
+            "on_job_failure": false,
+            "on_job_success": false,
+            "long_running": false
+          },
+          "bh_bundle_id": null,
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowDefinition",
+        "pk": 60,
+        "data": {
+          "flow_definition_id": 60,
+          "flow_id": 60,
+          "flow_json": {
+            "flowJson": {
+              "$schema": "https://json-schema.org/draft-07/schema#",
+              "name": "ff_testb005602_274",
+              "flow_name": "ff-testb005602_274",
+              "flow_id": 60,
+              "flow_key": "ff_testb005602_274",
+              "flow_type": "DATA_PIPELINE",
+              "description": "Build Plan file_onboard_medallion",
+              "version": "1.0.0",
+              "project_id": 3,
+              "project_name": "jaya_project_2",
+              "cron_expression": null,
+              "tenant_id": 1,
+              "flow_tags": [
+                {
+                  "key": "environment",
+                  "value": "dev"
+                }
+              ],
+              "parameters": [],
+              "tasks": [
+                {
+                  "task_id": "validate_inbound_files",
+                  "type": "ValidateInboundFiles",
+                  "depends_on": [],
+                  "runtime_params_base_path": "/Workspace/Shared/runtime_params",
+                  "use_valid_files_manifest": false,
+                  "feed_name": "ff-testb005602",
+                  "sources": [
+                    {
+                      "source_name": "araging",
+                      "prefix": "ar_data/ar_aging_denorm_v1",
+                      "filename_regex": "^ar_aging[.]csv$",
+                      "ignore_subfolders": true,
+                      "is_required": true,
+                      "min_bytes": 10,
+                      "min_files": 1
+                    }
+                  ],
+                  "fail_on_invalid": true,
+                  "secret_name": "bh-dev-westus3-kv-key-scope/bh-azureblob-azuretest",
+                  "airflow_connection_id": "databricks_default",
+                  "cloud_type": "databricks",
+                  "source_prefix": "ar_data/ar_aging_denorm_v1",
+                  "bucket_name": "my-test-bucket",
+                  "name": "Validate",
+                  "nodeId": "validate_validate_inbound_files"
+                },
+                {
+                  "task_id": "create_compute",
+                  "type": "CreateCompute",
+                  "depends_on": [
+                    "validate_inbound_files"
+                  ],
+                  "airflow_connection_id": "databricks_default",
+                  "compute_type": "DATABRICKS_CLUSTER",
+                  "cloud_type": "databricks",
+                  "compute_config": {
+                    "compute_config_id": 5,
+                    "compute_config_name": "compute_1",
+                    "compute_type": "DATABRICKS_CLUSTER",
+                    "bh_env_id": 9,
+                    "compute_config": {
+                      "cluster_name": "new_compute_7799",
+                      "spark_version": "15.4.x-scala2.12",
+                      "node_type_id": "Standard_D16ds_v5",
+                      "num_workers": 0,
+                      "autoscale": null,
+                      "driver_node_type_id": null,
+                      "runtime_engine": null,
+                      "data_security_mode": "SINGLE_USER",
+                      "single_user_name": "sathish@bighammer.ai",
+                      "policy_id": null,
+                      "apply_policy_default_values": true,
+                      "idempotency_token": null,
+                      "aws_attributes": null,
+                      "azure_attributes": null,
+                      "gcp_attributes": null,
+                      "single_node": true,
+                      "autotermination_minutes": null,
+                      "pool_enabled": false,
+                      "pool_max_size": 2,
+                      "pool_max_concurrent_leases": 1,
+                      "pool_lease_ttl_minutes": 30,
+                      "pool_heartbeat_interval_seconds": 120,
+                      "pool_starting_timeout_minutes": 30,
+                      "pool_acquire_wait_seconds": 300,
+                      "enable_elastic_disk": true,
+                      "spark_conf": {},
+                      "spark_env_vars": {},
+                      "custom_tags": {},
+                      "cluster_log_conf": null,
+                      "init_scripts": [
+                        "/Workspace/Shared/dev-utils/scripts/databricks_grpc_server.sh"
+                      ],
+                      "libraries": [],
+                      "databricks_region": null,
+                      "bh_tags": [],
+                      "spark_custom_listener": {
+                        "enabled": false,
+                        "output_base": "",
+                        "openlineage_enabled": true,
+                        "adaptive_enabled": true,
+                        "analyze_on_cluster": true,
+                        "python_executable": "/databricks/python3/bin/python3",
+                        "init_script": "/Workspace/Shared/dev-utils/scripts/install-plan-listener.sh",
+                        "blob_secrets_scope": null
+                      }
+                    }
+                  },
+                  "cluster_name": "compute_1",
+                  "output_variables": [
+                    {
+                      "id": "compute_id",
+                      "label": "Cluster / job identifier",
+                      "xcom_key": "return_value"
+                    }
+                  ],
+                  "name": "Create_Compute",
+                  "nodeId": "create_compute_create_compute",
+                  "compute_config_id": 5,
+                  "pool_enabled": false
+                },
+                {
+                  "task_id": "run_pipelines_araging_274",
+                  "type": "SubmitJob",
+                  "depends_on": [
+                    "create_compute"
+                  ],
+                  "bh_project_name": "jaya_project_2",
+                  "pipeline_key": "araging_274",
+                  "pipeline_name": "araging_274",
+                  "pipeline_id": 1020,
+                  "compute_binding": {
+                    "source_task_id": "create_compute",
+                    "source_output_id": "compute_id"
+                  },
+                  "compute_type": "DATABRICKS_CLUSTER",
+                  "cloud_type": "databricks",
+                  "airflow_connection_id": "databricks_default",
+                  "valid_files": "{{ task_instance.xcom_pull(task_ids='validate_inbound_files', key='valid_files') }}",
+                  "batch_id": "{{ task_instance.xcom_pull(task_ids='validate_inbound_files', key='batch_id') }}",
+                  "name": "Submit_Job",
+                  "nodeId": "Submit_Job_run_pipelines_araging_274",
+                  "pool_enabled": false,
+                  "stage_name": "landing_bronze",
+                  "run_data_intelligence": false,
+                  "di_policy_enabled": false,
+                  "di_intelligence_state": "NOT_EVALUATED"
+                },
+                {
+                  "task_id": "archive_processed_files",
+                  "type": "ArchiveProcessedFiles",
+                  "depends_on": [
+                    "run_pipelines_araging_274"
+                  ],
+                  "archive_prefix": "Archive/ar_data/ar_aging_denorm_v1",
+                  "cloud_type": "databricks",
+                  "bucket_name": "my-test-bucket",
+                  "allow_empty": true,
+                  "delete_source": true,
+                  "secret_name": "bh-dev-westus3-kv-key-scope/bh-azureblob-azuretest",
+                  "airflow_connection_id": "databricks_default",
+                  "files": "{{ task_instance.xcom_pull(task_ids='validate_inbound_files', key='valid_files') }}",
+                  "name": "Archive",
+                  "nodeId": "archive_archive_processed_files"
+                },
+                {
+                  "task_id": "delete_compute",
+                  "type": "DeleteCompute",
+                  "depends_on": [
+                    "archive_processed_files"
+                  ],
+                  "airflow_connection_id": "databricks_default",
+                  "compute_type": "DATABRICKS_CLUSTER",
+                  "cloud_type": "databricks",
+                  "compute_binding": {
+                    "source_task_id": "create_compute",
+                    "source_output_id": "compute_id"
+                  },
+                  "name": "Delete_Compute",
+                  "nodeId": "delete_compute_delete_compute",
+                  "pool_enabled": false
+                }
+              ],
+              "bh_environment_id": 9,
+              "ingestion_group_id": 274,
+              "bh_project_id": 3,
+              "bh_environment_name": "mydbenv",
+              "cloud_provider": "databricks",
+              "vault_url": "https://bh-dev-westus3-kv-key.vault.azure.net/",
+              "bh_kc_secret_url": "bh-dev-westus3-kv-key-scope/bh-app-jaybhogadi-databricks-keycloak-9-v1-secrets",
+              "cloud_type": "databricks",
+              "customer_root_base": "/Workspace/Shared/codespace",
+              "pipelines_base_path": "/Workspace/Shared/codespace/pipelines",
+              "runtime_params_base_path": "/Workspace/Shared/runtime_params"
+            }
+          },
+          "schema_id": null,
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      },
+      {
+        "model": "FlowDeployment",
+        "pk": 60,
+        "data": {
+          "flow_deployment_id": 60,
+          "flow_id": 60,
+          "bh_env_id": 9,
+          "bh_airflow_id": null,
+          "flow_version_id": null,
+          "schema_id": null,
+          "cron_expression": null,
+          "last_deployed_at": null,
+          "tenant_id": 1,
+          "is_deleted": false,
+          "deleted_by": null
+        }
+      }
+    ]
+  }
+}
