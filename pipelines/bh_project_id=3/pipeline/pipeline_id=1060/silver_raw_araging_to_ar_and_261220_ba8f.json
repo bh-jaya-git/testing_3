@@ -1,0 +1,1150 @@
+{
+  "created_at": "2026-12-20T18:47:24.466297Z",
+  "updated_at": "2026-12-20T18:54:25.761217Z",
+  "created_by": "jaya@bighammer.ai",
+  "updated_by": "jaya@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 1,
+  "pipeline_id": 1060,
+  "pipeline_name": "silver_raw_araging_to_ar_and_261220_ba8f",
+  "pipeline_key": "silver_raw_araging_to_ar_and_261220_ba8f",
+  "bh_project_id": 3,
+  "notes": "",
+  "tags": {
+    "data_domain_id": 6,
+    "data_domain_name": "Accounts Receivable",
+    "source_count": 1,
+    "target_count": 2
+  },
+  "status": "active",
+  "pipeline_version_id": null,
+  "bh_project_name": "jaya_project_2",
+  "bh_github_username": "bh-jaya-git",
+  "pipeline_json": {
+    "$schema": "https://json-schema.org/draft-07/schema#",
+    "name": "silver_raw_araging_to_ar_and_261220_ba8f",
+    "description": "Requirement Pipeline",
+    "version": "1.0.0",
+    "engine_type": "pyspark",
+    "mode": "ENGINE",
+    "parameters": [],
+    "connections": {
+      "databrick-26-06_main": {
+        "connection_config_id": 19,
+        "name": "databrick-26-06_main",
+        "connection_config_name": "databrick-26-06",
+        "connection_type": "DatabricksDeltaLake",
+        "catalog": "main",
+        "schema": "staging",
+        "secret_name": "bh-dev-westus3-kv-key-scope/bh-azureunity-databrick2606"
+      }
+    },
+    "sources": {
+      "araging": {
+        "data_src_id": 749,
+        "name": "araging",
+        "source_type": "Relational",
+        "table_name": "araging",
+        "connection": {
+          "$ref": "#/connections/databrick-26-06_main"
+        },
+        "fields": [
+          "customer_id",
+          "customer_name",
+          "invoice_number",
+          "invoice_date",
+          "due_date",
+          "terms",
+          "original_amount",
+          "open_balance",
+          "days_past_due",
+          "aging_bucket",
+          "status",
+          "po_number",
+          "sales_rep",
+          "corrupt_record",
+          "batch_id",
+          "feed_name",
+          "ingest_ts",
+          "ingest_year",
+          "ingest_month",
+          "ingest_day",
+          "created_ts",
+          "updated_ts"
+        ],
+        "schema": [
+          {
+            "name": "customer_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "customer_name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "invoice_number",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "invoice_date",
+            "type": "date",
+            "nullable": false
+          },
+          {
+            "name": "due_date",
+            "type": "date",
+            "nullable": true
+          },
+          {
+            "name": "terms",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "original_amount",
+            "type": "double",
+            "nullable": false
+          },
+          {
+            "name": "open_balance",
+            "type": "double",
+            "nullable": false
+          },
+          {
+            "name": "days_past_due",
+            "type": "long",
+            "nullable": false
+          },
+          {
+            "name": "aging_bucket",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "po_number",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "sales_rep",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "corrupt_record",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "biginteger",
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ingest_ts",
+            "type": "timestamp",
+            "nullable": true
+          },
+          {
+            "name": "ingest_year",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_month",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_day",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "created_ts",
+            "type": "timestamp",
+            "nullable": true
+          },
+          {
+            "name": "updated_ts",
+            "type": "timestamp",
+            "nullable": true
+          }
+        ],
+        "db_schema": "staging"
+      }
+    },
+    "targets": {
+      "ar_open_item": {
+        "data_src_id": 589,
+        "name": "ar_open_item",
+        "target_type": "Relational",
+        "table_name": "ar_open_item",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/databrick-26-06_main"
+        },
+        "schema": "ar_silver",
+        "merge_keys": [
+          "invoice_id"
+        ],
+        "when_matched": "update",
+        "when_not_matched": "insert",
+        "process_deletes": false,
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete",
+          "soft_delete_value": null,
+          "soft_delete_column": null,
+          "explicit_delete_column": null,
+          "explicit_delete_values": [],
+          "infer_delete_scope_keys": [],
+          "explicit_delete_condition": null,
+          "allow_unscoped_infer_delete": false,
+          "infer_delete_scope_predicate": null
+        },
+        "fields": [
+          {
+            "name": "invoice_id",
+            "type": "String",
+            "nullable": false,
+            "is_pk": true
+          },
+          {
+            "name": "customer_id",
+            "type": "String",
+            "nullable": false,
+            "is_pk": false
+          },
+          {
+            "name": "sales_rep_id",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "invoice_date",
+            "type": "Date",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "due_date",
+            "type": "Date",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "invoice_amount",
+            "type": "Decimal",
+            "nullable": false,
+            "is_pk": false
+          },
+          {
+            "name": "amount_paid",
+            "type": "Decimal",
+            "nullable": false,
+            "is_pk": false
+          },
+          {
+            "name": "payment_date",
+            "type": "Date",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "open_amount",
+            "type": "Decimal",
+            "nullable": false,
+            "is_pk": false
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "batch_id",
+            "type": "Long",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "lsdeleted",
+            "type": "Boolean",
+            "nullable": true,
+            "is_pk": false
+          }
+        ]
+      },
+      "customer": {
+        "data_src_id": 588,
+        "name": "customer",
+        "target_type": "Relational",
+        "table_name": "customer",
+        "load_mode": "merge",
+        "connection": {
+          "$ref": "#/connections/databrick-26-06_main"
+        },
+        "schema": "ar_silver",
+        "merge_keys": [
+          "customer_id"
+        ],
+        "when_matched": "update",
+        "when_not_matched": "insert",
+        "process_deletes": false,
+        "delete_config": {
+          "delete_type": "infer",
+          "delete_action": "soft_delete",
+          "soft_delete_value": null,
+          "soft_delete_column": null,
+          "explicit_delete_column": null,
+          "explicit_delete_values": [],
+          "infer_delete_scope_keys": [],
+          "explicit_delete_condition": null,
+          "allow_unscoped_infer_delete": false,
+          "infer_delete_scope_predicate": null
+        },
+        "fields": [
+          {
+            "name": "customer_id",
+            "type": "String",
+            "nullable": false,
+            "is_pk": true
+          },
+          {
+            "name": "customer_name",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "credit_limit",
+            "type": "Decimal",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "segment",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "region",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "batch_id",
+            "type": "Long",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "lsdeleted",
+            "type": "Boolean",
+            "nullable": true,
+            "is_pk": false
+          }
+        ]
+      },
+      "quarantine_araging": {
+        "data_src_id": 589,
+        "name": "quarantine_araging",
+        "target_type": "Relational",
+        "table_name": "quarantine_araging",
+        "load_mode": "overwrite",
+        "connection": {
+          "$ref": "#/connections/databrick-26-06_main"
+        },
+        "schema": "ar_silver",
+        "when_matched": "update",
+        "when_not_matched": "insert",
+        "fields": [
+          {
+            "name": "invoice_id",
+            "type": "String",
+            "nullable": false,
+            "is_pk": true
+          },
+          {
+            "name": "customer_id",
+            "type": "String",
+            "nullable": false,
+            "is_pk": false
+          },
+          {
+            "name": "sales_rep_id",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "invoice_date",
+            "type": "Date",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "due_date",
+            "type": "Date",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "invoice_amount",
+            "type": "Decimal",
+            "nullable": false,
+            "is_pk": false
+          },
+          {
+            "name": "amount_paid",
+            "type": "Decimal",
+            "nullable": false,
+            "is_pk": false
+          },
+          {
+            "name": "payment_date",
+            "type": "Date",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "open_amount",
+            "type": "Decimal",
+            "nullable": false,
+            "is_pk": false
+          },
+          {
+            "name": "source_system",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "created_by",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "updated_by",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "batch_id",
+            "type": "Long",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "record_hash",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "created_at",
+            "type": "Timestamp",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "updated_at",
+            "type": "Timestamp",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "is_active",
+            "type": "Boolean",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "lsdeleted",
+            "type": "Boolean",
+            "nullable": true,
+            "is_pk": false
+          }
+        ]
+      }
+    },
+    "transformations": [
+      {
+        "name": "araging",
+        "transformation": "Reader",
+        "dependent_on": [],
+        "source": {
+          "$ref": "#/sources/araging"
+        },
+        "rename_columns": {
+          "customer_id": "customer_id_src_1",
+          "customer_name": "customer_name_src_1",
+          "invoice_number": "invoice_number_src_1",
+          "invoice_date": "invoice_date_src_1",
+          "due_date": "due_date_src_1",
+          "terms": "terms_src_1",
+          "original_amount": "original_amount_src_1",
+          "open_balance": "open_balance_src_1",
+          "days_past_due": "days_past_due_src_1",
+          "aging_bucket": "aging_bucket_src_1",
+          "status": "status_src_1",
+          "po_number": "po_number_src_1",
+          "sales_rep": "sales_rep_src_1",
+          "corrupt_record": "corrupt_record_src_1",
+          "batch_id": "batch_id_src_1",
+          "feed_name": "feed_name_src_1",
+          "ingest_ts": "ingest_ts_src_1",
+          "ingest_year": "ingest_year_src_1",
+          "ingest_month": "ingest_month_src_1",
+          "ingest_day": "ingest_day_src_1",
+          "created_ts": "created_ts_src_1",
+          "updated_ts": "updated_ts_src_1"
+        },
+        "schema": [
+          {
+            "name": "customer_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "customer_name",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "invoice_number",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "invoice_date",
+            "type": "date",
+            "nullable": false
+          },
+          {
+            "name": "due_date",
+            "type": "date",
+            "nullable": true
+          },
+          {
+            "name": "terms",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "original_amount",
+            "type": "double",
+            "nullable": false
+          },
+          {
+            "name": "open_balance",
+            "type": "double",
+            "nullable": false
+          },
+          {
+            "name": "days_past_due",
+            "type": "long",
+            "nullable": false
+          },
+          {
+            "name": "aging_bucket",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "po_number",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "sales_rep",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "corrupt_record",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "biginteger",
+            "nullable": true
+          },
+          {
+            "name": "feed_name",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "ingest_ts",
+            "type": "timestamp",
+            "nullable": true
+          },
+          {
+            "name": "ingest_year",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_month",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "ingest_day",
+            "type": "integer",
+            "nullable": true
+          },
+          {
+            "name": "created_ts",
+            "type": "timestamp",
+            "nullable": true
+          },
+          {
+            "name": "updated_ts",
+            "type": "timestamp",
+            "nullable": true
+          }
+        ],
+        "read_options": {}
+      },
+      {
+        "name": "dq_checks_araging",
+        "transformation": "DataQuality",
+        "dependent_on": [
+          "araging_IngestFilter"
+        ],
+        "dq_rules": [
+          {
+            "rule_name": "UNIQUE_invoice_number",
+            "column_type": "string",
+            "action": "warning",
+            "column": "invoice_number_src_1",
+            "rule_type": "unique",
+            "template_name": "UNIQUE",
+            "rule_family": "QUALITY",
+            "source_type": "file",
+            "single_column": true
+          },
+          {
+            "rule_name": "VALID_VALUES_terms",
+            "column_type": "string",
+            "action": "warning",
+            "column": "terms_src_1",
+            "rule_type": "belongsto",
+            "value": [
+              "Net 45",
+              "Net 30",
+              "Net 60"
+            ],
+            "template_name": "VALID_VALUES",
+            "rule_family": "QUALITY",
+            "source_type": "file",
+            "single_column": true
+          },
+          {
+            "rule_name": "FORMAT_REGEX_invoice_number",
+            "column_type": "string",
+            "action": "warning",
+            "column": "invoice_number_src_1",
+            "rule_type": "matches",
+            "value": "^INV-\\d{5}$",
+            "template_name": "FORMAT_REGEX",
+            "rule_family": "QUALITY",
+            "source_type": "file",
+            "single_column": true
+          },
+          {
+            "rule_name": "FORMAT_REGEX_po_number",
+            "column_type": "string",
+            "action": "warning",
+            "column": "po_number_src_1",
+            "rule_type": "matches",
+            "value": "^PO-\\d{5}$",
+            "template_name": "FORMAT_REGEX",
+            "rule_family": "QUALITY",
+            "source_type": "file",
+            "single_column": true
+          }
+        ]
+      },
+      {
+        "name": "ar_open_item",
+        "transformation": "Writer",
+        "dependent_on": [
+          "ar_open_item_final"
+        ],
+        "target": {
+          "$ref": "#/targets/ar_open_item"
+        },
+        "write_options": {
+          "mode": "merge",
+          "createDisposition": "CREATE_IF_NEEDED",
+          "writeMethod": "direct"
+        },
+        "merge_config": {
+          "merge_keys": [
+            "invoice_id"
+          ]
+        }
+      },
+      {
+        "name": "customer",
+        "transformation": "Writer",
+        "dependent_on": [
+          "customer_final"
+        ],
+        "target": {
+          "$ref": "#/targets/customer"
+        },
+        "write_options": {
+          "mode": "merge",
+          "createDisposition": "CREATE_IF_NEEDED",
+          "writeMethod": "direct"
+        },
+        "merge_config": {
+          "merge_keys": [
+            "customer_id"
+          ]
+        }
+      },
+      {
+        "name": "ar_open_item_final",
+        "transformation": "Expression",
+        "dependent_on": [
+          "ar_open_item_rename"
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "invoice_id",
+          "customer_id",
+          "sales_rep_id",
+          "invoice_date",
+          "due_date",
+          "invoice_amount",
+          "amount_paid",
+          "payment_date",
+          "open_amount",
+          "source_system",
+          "created_by",
+          "updated_by",
+          "batch_id",
+          "record_hash",
+          "created_at",
+          "updated_at",
+          "is_active",
+          "lsdeleted"
+        ],
+        "derived_fields": [
+          {
+            "name": "payment_date",
+            "expression": "CAST(NULL AS DATE)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "lsdeleted",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          }
+        ]
+      },
+      {
+        "name": "customer_final",
+        "transformation": "Expression",
+        "dependent_on": [
+          "customer_rename"
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "customer_id",
+          "customer_name",
+          "credit_limit",
+          "segment",
+          "region",
+          "source_system",
+          "created_by",
+          "updated_by",
+          "batch_id",
+          "record_hash",
+          "created_at",
+          "updated_at",
+          "is_active",
+          "lsdeleted"
+        ],
+        "derived_fields": [
+          {
+            "name": "credit_limit",
+            "expression": "CAST(NULL AS DECIMAL)"
+          },
+          {
+            "name": "segment",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "region",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "record_hash",
+            "expression": "CAST(NULL AS STRING)"
+          },
+          {
+            "name": "created_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "updated_at",
+            "expression": "CAST(NULL AS TIMESTAMP)"
+          },
+          {
+            "name": "is_active",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          },
+          {
+            "name": "lsdeleted",
+            "expression": "CAST(NULL AS BOOLEAN)"
+          }
+        ]
+      },
+      {
+        "name": "araging_MaxBatchExpr",
+        "transformation": "Expression",
+        "dependent_on": [
+          "araging"
+        ],
+        "derived_fields": [
+          {
+            "name": "max_batch_id",
+            "expression": "max(batch_id_src_1) OVER ()"
+          }
+        ]
+      },
+      {
+        "name": "araging_IngestFilter",
+        "transformation": "Filter",
+        "dependent_on": [
+          "araging_MaxBatchExpr"
+        ],
+        "condition": "batch_id_src_1 = max_batch_id AND (corrupt_record_src_1 IS NULL OR corrupt_record_src_1 = '')"
+      },
+      {
+        "name": "ar_open_item_rename",
+        "transformation": "Expression",
+        "dependent_on": [
+          "dq_checks_araging"
+        ],
+        "select_columns": [
+          "invoice_id",
+          "customer_id",
+          "sales_rep_id",
+          "invoice_date",
+          "due_date",
+          "invoice_amount",
+          "amount_paid",
+          "open_amount",
+          "source_system",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "rename_columns": {
+          "invoice_number_src_1": "invoice_id",
+          "customer_id_src_1": "customer_id",
+          "sales_rep_src_1": "sales_rep_id",
+          "invoice_date_src_1": "invoice_date",
+          "due_date_src_1": "due_date"
+        },
+        "derived_fields": [
+          {
+            "name": "invoice_amount",
+            "expression": "CAST(original_amount_src_1 AS DECIMAL)"
+          },
+          {
+            "name": "amount_paid",
+            "expression": "CAST((original_amount_src_1 - open_balance_src_1) AS DECIMAL)"
+          },
+          {
+            "name": "open_amount",
+            "expression": "CAST(open_balance_src_1 AS DECIMAL)"
+          },
+          {
+            "name": "source_system",
+            "expression": "'araging'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'araging'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'araging'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS LONG)"
+          }
+        ]
+      },
+      {
+        "name": "customer_dedup_sort",
+        "transformation": "Sorter",
+        "dependent_on": [
+          "dq_checks_araging"
+        ],
+        "sort_columns": [
+          {
+            "column": "customer_id_src_1",
+            "order": "asc"
+          },
+          {
+            "column": "ingest_ts_src_1",
+            "order": "desc"
+          }
+        ]
+      },
+      {
+        "name": "customer_dedup",
+        "transformation": "Deduplicator",
+        "dependent_on": [
+          "customer_dedup_sort"
+        ],
+        "dedup_by": [
+          "customer_id_src_1"
+        ],
+        "keep": "first",
+        "order_by": [
+          {
+            "column": "ingest_ts_src_1",
+            "order": "desc"
+          }
+        ]
+      },
+      {
+        "name": "customer_rename",
+        "transformation": "Expression",
+        "dependent_on": [
+          "customer_dedup"
+        ],
+        "select_columns": [
+          "customer_id",
+          "customer_name",
+          "source_system",
+          "created_by",
+          "updated_by",
+          "batch_id"
+        ],
+        "rename_columns": {
+          "customer_id_src_1": "customer_id",
+          "customer_name_src_1": "customer_name"
+        },
+        "derived_fields": [
+          {
+            "name": "source_system",
+            "expression": "'araging'"
+          },
+          {
+            "name": "created_by",
+            "expression": "'araging'"
+          },
+          {
+            "name": "updated_by",
+            "expression": "'araging'"
+          },
+          {
+            "name": "batch_id",
+            "expression": "CAST(batch_id_src_1 AS LONG)"
+          }
+        ]
+      },
+      {
+        "name": "quarantine_araging",
+        "transformation": "Writer",
+        "dependent_on": [
+          "dq_checks_araging"
+        ],
+        "target": {
+          "$ref": "#/targets/quarantine_araging"
+        },
+        "write_options": {
+          "mode": "overwrite",
+          "createDisposition": "CREATE_IF_NEEDED",
+          "writeMethod": "direct"
+        },
+        "input_selection": {
+          "dq_checks_araging": [
+            "dq_checks_araging_err_recs"
+          ]
+        }
+      }
+    ],
+    "batch_control": {
+      "enabled": true,
+      "feed_name": "ar_aging_23",
+      "stages": [
+        "silver_raw"
+      ],
+      "stage_to_transformations": {
+        "silver_raw": [
+          "araging",
+          "dq_checks_araging",
+          "araging_MaxBatchExpr",
+          "araging_IngestFilter",
+          "ar_open_item_rename",
+          "customer_dedup_sort",
+          "customer_dedup",
+          "customer_rename",
+          "quarantine_araging",
+          "ar_open_item_final",
+          "ar_open_item",
+          "customer_final",
+          "customer"
+        ]
+      },
+      "require_input_acceptance": true,
+      "auto_accept_input_on_batch_init": true,
+      "seed_stage_rows": true,
+      "storage": {
+        "namespace": {
+          "catalog": "main",
+          "schema": "control"
+        },
+        "connection": {
+          "name": "control_delta",
+          "connection_type": "DatabricksDeltaLake"
+        }
+      }
+    },
+    "target_prep": {
+      "ar_open_item": "ar_open_item_rename",
+      "customer": "customer_rename"
+    }
+  },
+  "draft_pipeline_json": null,
+  "pipeline_type": "requirement",
+  "engine_type": "pyspark",
+  "total_test_scenario": null,
+  "passed_test": null,
+  "failed_test": null,
+  "sme_recommendations_count": null,
+  "process_status": null,
+  "pipeline_parameters": []
+}
