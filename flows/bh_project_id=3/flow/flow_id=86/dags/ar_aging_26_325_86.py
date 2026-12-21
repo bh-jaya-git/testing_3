@@ -36,7 +36,7 @@ with DAG(
             'bh_project_id': 3,
             'project_name': 'jaya_project_2',
             'flow_tags': [{'key': 'environment', 'value': 'dev'}],
-            'flow_type': 'INGESTION',
+            'flow_type': 'DATA_PIPELINE',
             'tenant_id': 1,
             'flow_status': 'In Progress',
         }
@@ -184,7 +184,7 @@ with DAG(
             "databricks_cluster_id": cluster_id,
             "databricks_cluster_size": num_workers,
             "databricks_user_account": user_account,
-            "ingestion_group_id": None,
+            "ingestion_group_id": 325,
             "flow_id": 86
         })
         return cluster_id
@@ -451,12 +451,13 @@ with DAG(
                 "/Workspace/Shared/dev-utils/schemas"
             ]
         },
-        "ingestion_group_id": None,
+        "ingestion_group_id": 325,
         "flow_id": 86,
         "pipeline_id": "1063",
         "feed_name": "ar_aging_26",
         "validate_inbound_task_id": "validate_inbound_files",
         "facts_source": "databricks",
+        "stage_name": "landing_bronze",
         "pipeline_name": "araging_325",
         "run_data_quality_rules": False,
         "dq_rules_source": "git",
@@ -733,12 +734,13 @@ with DAG(
                 "/Workspace/Shared/dev-utils/schemas"
             ]
         },
-        "ingestion_group_id": None,
+        "ingestion_group_id": 325,
         "flow_id": 86,
         "pipeline_id": "1064",
         "feed_name": "ar_aging_26",
         "validate_inbound_task_id": "validate_inbound_files",
         "facts_source": "databricks",
+        "stage_name": "bronze_silver_raw",
         "pipeline_name": "silver_raw_araging_to_ar_and_261221_3d6b",
         "run_data_quality_rules": False,
         "dq_rules_source": "git",
@@ -1063,7 +1065,7 @@ with DAG(
         ti.xcom_push(key="bh_audit_metadata", value={
             "databricks_cluster_id": compute_id,
             "databricks_user_account": user_account,
-            "ingestion_group_id": None,
+            "ingestion_group_id": 325,
             "flow_id": 86
         })
 
